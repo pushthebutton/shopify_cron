@@ -42,7 +42,7 @@ A Cloudflare Worker that syncs Shopify orders containing starter population SKUs
 
 ### Cron B: D1 → MySQL → D1 (runs hourly at :15)
 
-1. Queries D1 for rows where `firebase_user_id IS NULL` and `shopify_customer_id IS NOT NULL`
+1. Queries D1 for rows where `firebase_user_id IS NULL` and `shopify_customer_id IS NOT NULL` (newest first, capped at 500)
 2. Batches customer IDs (100 per query)
 3. Queries MySQL `BADM_CONTACTS_T` table for `SHOPIFY_ID → FIREBASE_ID` mappings
 4. Updates D1 rows with resolved Firebase user IDs
