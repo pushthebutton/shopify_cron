@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "shopify-starter-populations-cron",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // D1 Database binding (production)
+  // Create with: wrangler d1 create starter-populations-db
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "starter-populations-db",
+      "database_id": "<YOUR_D1_DATABASE_ID>",
+    },
+  ],
+
+  // Hyperdrive binding for MySQL (production)
+  // Create with: wrangler hyperdrive create my-hyperdrive --connection-string="mysql://user:pass@host:port/db"
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "<YOUR_HYPERDRIVE_ID>",
+    },
+  ],
+
+  // Cron triggers
+  // Cron A (0 * * * *): Shopify -> D1 (top of hour)
+  // Cron B (15 * * * *): D1 -> MySQL -> D1 (15 past the hour)
+  "triggers": {
+    "crons": ["0 * * * *", "15 * * * *"],
+  },
+
+  // Environment variables
+  // Set secrets: SHOP_CH_DOMAIN, SHOP_CH_CLIENT_ID, SHOP_CH_CLIENT_SECRET
+  "vars": {
+    "SHOPIFY_API_VERSION": "2025-01",
+  },
+
+  // Development environment
+  // Deploy with: wrangler deploy --env dev
+  // Set secrets with --env dev: SHOP_CH_DOMAIN, SHOP_CH_CLIENT_ID, SHOP_CH_CLIENT_SECRET
+  "env": {
+    "dev": {
+      "name": "shopify-starter-populations-cron-dev",
+      // Create with: wrangler d1 create starter-populations-db-dev
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "observations_preview",
+          "database_id": "<YOUR_DEV_D1_DATABASE_ID>",
+        },
+      ],
+      // Create with: wrangler hyperdrive create my-hyperdrive-dev --connection-string="..."
+      "hyperdrive": [
+        {
+          "binding": "HYPERDRIVE",
+          "id": "<YOUR_DEV_HYPERDRIVE_ID>",
+        },
+      ],
+      "vars": {
+        "SHOPIFY_API_VERSION": "2025-01",
+      },
+    },
+  },
+}

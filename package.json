@@ -1,0 +1,28 @@
+{
+  "name": "shopify-starter-populations-cron",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:remote": "wrangler dev --remote --env dev",
+    "deploy": "wrangler deploy",
+    "deploy:dev": "wrangler deploy --env dev",
+    "deploy:prod": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "migrate:local": "wrangler d1 migrations apply starter-populations-db --local",
+    "migrate:dev": "wrangler d1 migrations apply OBSERVATIONS_PREVIEW --env dev --remote",
+    "migrate:prod": "wrangler d1 migrations apply OBSERVATIONS --remote",
+    "tail": "wrangler tail",
+    "tail:dev": "wrangler tail --env dev",
+    "trigger:cron-a": "curl 'http://localhost:8787/__scheduled?cron=0+*+*+*+*'",
+    "trigger:cron-b": "curl 'http://localhost:8787/__scheduled?cron=15+*+*+*+*'"
+  },
+  "dependencies": {
+    "mysql2": "^3.11.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "typescript": "^5.6.3",
+    "wrangler": "^4.64.0"
+  }
+}
